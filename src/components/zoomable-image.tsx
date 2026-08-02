@@ -1,5 +1,8 @@
 import React from "react"
-import { Gallery, Item } from "react-photoswipe-gallery"
+import {Gallery, Item} from "react-photoswipe-gallery"
+import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+
 
 type Props = {
   images: {
@@ -10,7 +13,10 @@ type Props = {
   }[]
 }
 
-export function ZoomableImage({ images }: Props) {
+export function ZoomableImage({images}: Props) {
+ const { siteConfig } = useDocusaurusContext();
+  const baseUrl = siteConfig.baseUrl
+
   return (
     <Gallery
       options={{
@@ -20,10 +26,11 @@ export function ZoomableImage({ images }: Props) {
       }}
     >
       <div className="gallery">
-        {images.map(({ src, alt = "", width, height }) => {
+        {images.map(({src, alt = "", width, height}) => {
+          src = `${baseUrl}${src}`
           return (
             <Item key={src} original={src} width={width} height={height}>
-              {({ ref, open }) => (
+              {({ref, open}) => (
                 <img
                   className="gallery_image"
                   ref={ref as any}
