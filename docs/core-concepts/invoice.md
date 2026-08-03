@@ -91,7 +91,6 @@ The Invoice object represents the current state of an invoice.
 | `totals.pending`          | `string`         | Total amount detected but not yet confirmed.                                     |
 | `totals.remaining`        | `string`         | Remaining amount required to complete the invoice.                               |
 | `meta.memo`               | `string`         | Numeric memo/tag value used by supported blockchain networks.                    |
-| `meta.description`        | `string \| null` | Optional invoice description.                                                    |
 | `meta.reference`          | `string \| null` | Optional data.                                                                   |
 | `meta.tolerancePercent`   | `number`         | Allowed payment deviation before an invoice is considered underpaid or overpaid. |
 | `txs`                     | `Transaction[]`  | Transactions associated with the invoice.                                        |
@@ -153,7 +152,6 @@ changes to this aggregated status.
   "meta": {
 	"memo": "10002",
 	"reference": null,
-	"description": null,
 	"tolerancePercent": 1
   },
   "txs": [],
