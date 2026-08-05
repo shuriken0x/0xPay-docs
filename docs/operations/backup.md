@@ -3,14 +3,16 @@ title: Backup
 sidebar_position: 2
 ---
 
-# Dump
+# Backup
+
+## Dump
 
 ```shell
 nx run scripts:dump
 ```
 
 
-# Restore
+## Restore
 
 ```shell
 nx run scripts:restore
