@@ -216,7 +216,7 @@ A slightly higher payment amount is acceptable.
 
 A payment page can be implemented using the Invoice object:
 
-![Invoice Page](../../static/images/invoice-page.png "Invoice Page")
+![Invoice Page](../../static/images/invoice.png "Checkout")
 
 ## Webhook
 
