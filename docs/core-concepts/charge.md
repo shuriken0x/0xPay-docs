@@ -81,9 +81,9 @@ The Charge object represents a permanent set of deposit addresses assigned to a 
   "reference": null,
   "memo": "10003",
   "addresses": {
-	"bitcoin": "bcrt1q7am2j7lxjn3fuz8rp0p73fuekspvsegq7lrs5w",
-	"litecoin": "bcrt1q7am2j7lxjn3fuz8rp0p73fuekspvsegq7lrs5w",
-	"dogecoin": "bcrt1q7am2j7lxjn3fuz8rp0p73fuekspvsegq7lrs5w",
+	"bitcoin": "bc1qf3uwcxaz779nxedw0wry89v9cjh9w2xylnmqc3",
+	"litecoin": "ltc1q8c6fshw2dlwun7ekn9qwf37cu2rn755u9ym7p0",
+	"dogecoin": "DH5yaieqoZN36fDVciNyRueRGvGLR3mr7L",
 	"tron": "TGpzwqWZUeWwHCepUgejFzPY9WztM1412r",
 	"ethereum": "0x4b3b7d448a36e1fd21104c116f98043f4f9112d9",
 	"polygon": "0x4b3b7d448a36e1fd21104c116f98043f4f9112d9",
