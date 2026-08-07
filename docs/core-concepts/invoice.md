@@ -40,7 +40,7 @@ curl -X POST "$ZERO_PAY_URL/api/invoice/create" \
     "token": "USDT",
     "blockchain": "ethereum",
     "price": {
-      "amount": 500,
+      "amount": "500",
       "currency": "USD"
     },
     "reference": null
@@ -51,7 +51,7 @@ curl -X POST "$ZERO_PAY_URL/api/invoice/create" \
 |------------------|------------------|---------------------------------------------------------------------------------------------|
 | `token`          | `string`         | Cryptocurrency token used for payment (e.g. ETH, BTC).                                      |
 | `blockchain`     | `string`         | Blockchain network where the payment will be processed (e.g. ethereum).                     |
-| `price.amount`   | `number`         | Invoice amount in fiat currency defined by the merchant.                                    |
+| `price.amount`   | `string`         | Invoice amount in fiat currency defined by the merchant.                                    |
 | `price.currency` | `string`         | Fiat currency code used for pricing (e.g. USD, EUR).                                        |
 | `reference`      | `string \| null` | Merchant-defined data used to associate gateway entities with internal application records. |
 

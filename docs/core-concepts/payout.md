@@ -41,7 +41,7 @@ curl -X POST "$ZERO_PAY_URL/api/payout/create" \
   -u "$ZERO_PAY_PROJECT_ID:$ZERO_PAY_PROJECT_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
-    "amount": 100,
+    "amount": "100",
     "token": "USDT",
     "blockchain": "ethereum",
     "recipient": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
@@ -51,7 +51,7 @@ curl -X POST "$ZERO_PAY_URL/api/payout/create" \
 
 | Field        | Type             | Description                                                                      |
 |--------------|------------------|----------------------------------------------------------------------------------|
-| `amount`     | `number`         | Amount to send in the selected token.                                            |
+| `amount`     | `string`         | Amount to send in the selected token.                                            |
 | `token`      | `string`         | Token used for the payout.                                                       |
 | `blockchain` | `string`         | Blockchain network used for the transfer.                                        |
 | `recipient`  | `string`         | Recipient wallet address.                                                        |
