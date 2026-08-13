@@ -7,7 +7,9 @@ title: Webhook
 
 The payment gateway uses webhooks to notify your application about events occurring within a Project.
 
-Webhooks should be treated as notifications that allow your application to react to changes in real time. Depending on the event type, your application may either process the event directly or retrieve the latest entity state using the corresponding Retrieve API.
+Webhooks should be treated as notifications that allow your application to react to changes in real time. Depending on
+the event type, your application may either process the event directly or retrieve the latest entity state using the
+corresponding Retrieve API.
 
 ## Overview
 
@@ -44,7 +46,8 @@ Webhook events are divided into two categories:
 
 Entity-level events indicate that the state of an entity has changed.
 
-These events contain only the entity identifier. After receiving an entity-level event, retrieve the latest entity state using the corresponding Retrieve API.
+These events contain only the entity identifier. After receiving an entity-level event, retrieve the latest entity state
+using the corresponding Retrieve API.
 
 Examples:
 
@@ -57,7 +60,8 @@ Examples:
 
 Payment-level events represent individual blockchain transactions.
 
-Unlike entity-level events, payment-level events already contain all information required to process the payment and typically do not require an additional Retrieve API request.
+Unlike entity-level events, payment-level events already contain all information required to process the payment and
+typically do not require an additional Retrieve API request.
 
 Examples:
 
@@ -78,7 +82,8 @@ Webhook delivery follows an **at-least-once** delivery model.
 
 ## Retry Policy
 
-If delivery fails (for example, due to a timeout or a non-2xx response), the gateway automatically retries delivery for up to **3 days**.
+If delivery fails (for example, due to a timeout or a non-2xx response), the gateway automatically retries delivery for
+up to **3 days**.
 
 Retries use an exponential backoff strategy:
 
@@ -96,9 +101,11 @@ Applications must process webhook notifications idempotently.
 
 Because delivery follows an at-least-once model, the same notification may be delivered multiple times.
 
-For **payment-level events**, it is recommended to use the transaction identifier (`tx.id`) to ensure that the same blockchain transaction is never processed more than once.
+For **payment-level events**, it is recommended to use the transaction identifier (`tx.id`) to ensure that the same
+blockchain transaction is never processed more than once.
 
-For **entity-level events**, duplicate notifications are harmless. Simply retrieve the latest entity state using the corresponding Retrieve API and reconcile your local data.
+For **entity-level events**, duplicate notifications are harmless. Simply retrieve the latest entity state using the
+corresponding Retrieve API and reconcile your local data.
 
 ---
 
@@ -126,12 +133,12 @@ Your endpoint must:
 
 Each webhook request contains the following fields:
 
-| Field | Type | Description |
-| ------ | ---- | ----------- |
-| `id` | `string` | Unique webhook notification identifier. |
-| `event` | `string` | Event type that triggered the webhook. |
-| `data` | `object` | Event-specific payload. |
-| `attempt` | `number` | Current delivery attempt number. |
+| Field       | Type     | Description                                                              |
+|-------------|----------|--------------------------------------------------------------------------|
+| `id`        | `string` | Unique webhook notification identifier (uuid v7).                        |
+| `event`     | `string` | Event type that triggered the webhook.                                   |
+| `data`      | `object` | Event-specific payload.                                                  |
+| `attempt`   | `number` | Current delivery attempt number.                                         |
 | `timestamp` | `string` | ISO 8601 timestamp indicating when the webhook notification was created. |
 
 ---
@@ -152,7 +159,8 @@ Requests with an invalid signature must be rejected.
 
 > **Important**
 >
-> Always verify the signature using the **raw request body** before parsing the JSON payload. Re-encoding or modifying the request body will result in a different signature.
+> Always verify the signature using the **raw request body** before parsing the JSON payload. Re-encoding or modifying
+> the request body will result in a different signature.
 
 ---
 
@@ -203,7 +211,8 @@ class WebhookSignatureVerifier implements CanActivate {
 
 - Verify every webhook signature before processing the payload.
 - Process webhook notifications idempotently.
-- Treat entity-level events as state change notifications and retrieve the latest entity state using the corresponding Retrieve API.
+- Treat entity-level events as state change notifications and retrieve the latest entity state using the corresponding
+  Retrieve API.
 - Payment-level events already contain the transaction information required for processing.
 - Use `tx.id` to prevent processing the same blockchain transaction more than once.
 - Respond with a `2xx` status code as quickly as possible.
