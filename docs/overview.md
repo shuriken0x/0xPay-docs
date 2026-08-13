@@ -75,7 +75,7 @@ acceptance across both EVM and non-EVM ecosystems.
 |--------------------------|---------------------------------------------------------------------------|
 | Bitcoin ecosystem        | `bitcoin`, `litecoin`, `dogecoin`                                         |
 | Ethereum ecosystem (EVM) | `ethereum`, `polygon`, `bsc`, `arbitrum`, `base`, `avalanche`, `optimism` |
-| Other L1 networks        | `tron`, `solana`, `ton`, `ripple`, `monero`                               |
+| Other L1 networks        | `tron`, `solana`, `ton`, `ripple`                                         |
 
 ---
 
@@ -86,7 +86,6 @@ acceptance across both EVM and non-EVM ecosystems.
 | `ETH`              | Ethereum native asset            |
 | `BTC`              | Bitcoin native asset             |
 | `TRX`              | Tron native asset                |
-| `XMR`              | Monero native asset              |
 | `SOL`              | Solana native asset              |
 | `BNB`              | Binance Smart Chain native asset |
 | `POL`              | Polygon native token             |

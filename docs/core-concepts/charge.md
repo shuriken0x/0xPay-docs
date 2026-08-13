@@ -43,8 +43,7 @@ curl -X POST "$ZERO_PAY_URL/api/charge/create" \
       "optimism",
       "solana",
       "ton",
-      "ripple",
-      "monero"
+      "ripple"
     ]
   }'
 ```
@@ -94,8 +93,7 @@ The Charge object represents a permanent set of deposit addresses assigned to a 
 	"optimism": "0x4b3b7d448a36e1fd21104c116f98043f4f9112d9",
 	"solana": "9Lfo7WewNYofRB9UZhPQ2efbtRw42UF1VhYE8KVRdLWb",
 	"ton": "UQBuTgz3aJaQktQqmQdGXXhmEnfxmg_Y_z1LQ8MRaZA7zV7y",
-	"ripple": "rJ8WwCaSY1M1mxXrKJ5FHxv27eFsiaUqBw",
-	"monero": "4CSnBQVTZvZ2WERcW7rmUFbACNJRDZjC49BKFeqPr2E9Ck9W6juC3dteoyfJ4BQKweLNBDbNFErQxPpucJEUb6uKBCn2rEx66LE3BTo1Ma"
+	"ripple": "rJ8WwCaSY1M1mxXrKJ5FHxv27eFsiaUqBw"
   },
   "projectId": "019fc3f9-73a0-71e8-990a-866bbb00db80",
   "createdAt": "2026-08-02T19:35:33.035Z"
